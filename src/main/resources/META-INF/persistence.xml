@@ -1,0 +1,18 @@
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+    <persistence-unit name="productosPU" transaction-type="RESOURCE_LOCAL">
+        <class>com.productos.modelo.Producto</class>
+        <properties>
+            <!-- Conexión a la base de datos Productos en Docker -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/Productos"/>
+            <property name="jakarta.persistence.jdbc.user" value="alumno"/>
+            <property name="jakarta.persistence.jdbc.password" value="alumno123"/>
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+
+            <!-- Hibernate -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
